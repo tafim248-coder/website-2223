@@ -509,7 +509,7 @@ window.LITE = (function () {
 if (window.LITE) document.documentElement.classList.add("lite");
 </script>
 </head>
-<body>
+<body><div style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#b00020;color:#fff;text-align:center;font:700 13px sans-serif;padding:6px;pointer-events:none">TEST: দাম আর তারিখ আসল না। টাকা পাঠাবেন না।</div>
 <div id="backdrop" aria-hidden="true"><div></div></div>
 <div id="loader" role="status" aria-label="Loading">
   <div class="half l"></div><div class="half r"></div>
@@ -784,11 +784,11 @@ const IMG = {team:"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgFBg
 const CONFIG = {
   teamName: "PROJONMO 25",
   schoolName: "Bindubasini Govt. Boys' High School, Tangail",
-  bkash: "",                // the team's bKash number, 11 digits
+  bkash: "01700000000",                // the team's bKash number, 11 digits
   // jersey price in Tk. null = "To be announced"
-  price: { "BBFC-HOME": null, "BBFC-AWAY": null, BFA: null, BBCT: null },
+  price: { "BBFC-HOME": 450, "BBFC-AWAY": 450, BFA: 450, BBCT: 450 },
   // added on top of the jersey price. fullKit = extra Tk for the pant, null = "To be announced"
-  extra: { customSize: 100, fullSleeve: 50, fullKit: null },
+  extra: { customSize: 100, fullSleeve: 50, fullKit: 250 },
   // jersey picture, e.g. "home.jpg" uploaded next to index.html. "" = "To be announced"
   jerseyPhoto: { "BBFC-HOME": "", "BBFC-AWAY": "", BFA: "", BBCT: "" },
   players: [],   // { name: "", role: "Forward", no: "10", photo: "player1.jpg" }
@@ -803,7 +803,7 @@ const CONFIG = {
       { award: "Best Goalkeeper of the Tournament", name: "Riyad", photo: "keeper", credit: "Photo: Rafi Ullah" } ] }
   ],
   iftarFee: 250,
-  iftarDate: "",            // example: "2027-02-20T17:30:00+06:00"
+  iftarDate: "2027-02-20T17:30:00+06:00",            // example: "2027-02-20T17:30:00+06:00"
   iftarVenue: "",           // "" shows "To be announced"
   scriptUrl: "https://script.google.com/macros/s/AKfycby8regK4cqyL6om5CnSbbUuzTl_ak3haplLD0FRP7v6Sa5HYiNeGSNdLPwCU5h-jmA2/exec",            // Google Apps Script Web app URL. Orders stay closed until this is filled in
   mentorName: "",           // mentor's name
@@ -926,7 +926,7 @@ function wireForm(form, getItems, done) {
     note.textContent = "Price to be announced. Do not send money for it yet. Your pre-order is recorded, and the bKash screenshot becomes required once the price is set.";
     $(".payTo", form).innerHTML = "";
     if (closed) $(".payTo", form).append("A bKash TrxID and a payment screenshot are required with every order. Do not send money until ordering opens.");
-    else $(".payTo", form).append(`Send ${due} Tk by bKash to `, make("b", CONFIG.bkash), ", then add the TrxID and a screenshot of the payment. Both are required.");
+    else $(".payTo", form).append(`Send ${due} Tk by bKash to `, make("b", "[TEST: কোনো নম্বরে টাকা পাঠাবেন না]"), ", then add the TrxID and a screenshot of the payment. Both are required.");
   };
   file.addEventListener("change", () => {
     if (view.src) URL.revokeObjectURL(view.src);
